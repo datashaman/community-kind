@@ -2,11 +2,19 @@
 
 namespace App\Http\Middleware;
 
+use Closure;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class EnsureRecentPassword extends RequirePassword
 {
+    /**
+     * @param  Request  $request
+     * @param  Closure(Request): (Response)  $next
+     * @param  string|null  $redirectToRoute
+     * @param  string|int|null  $passwordTimeoutSeconds
+     */
     public function handle($request, $next, $redirectToRoute = null, $passwordTimeoutSeconds = null): mixed
     {
         $passwordTimeout = $passwordTimeoutSeconds === null

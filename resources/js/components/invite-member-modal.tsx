@@ -175,10 +175,7 @@ export default function InviteMemberModal({
                                                 onChange={(event) =>
                                                     setAssignments((current) =>
                                                         current.map(
-                                                            (
-                                                                item,
-                                                                itemIndex,
-                                                            ) =>
+                                                            (item, itemIndex) =>
                                                                 itemIndex ===
                                                                 index
                                                                     ? {
@@ -212,10 +209,7 @@ export default function InviteMemberModal({
                                                 onChange={(event) =>
                                                     setAssignments((current) =>
                                                         current.map(
-                                                            (
-                                                                item,
-                                                                itemIndex,
-                                                            ) =>
+                                                            (item, itemIndex) =>
                                                                 itemIndex ===
                                                                 index
                                                                     ? {
