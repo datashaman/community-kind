@@ -22,7 +22,7 @@ class EvaluateAudienceSegment
 {
     public function __construct(private readonly OrganisationContext $context) {}
 
-    /** @return Collection<int, covariant array{uuid: string, displayName: string, role: string, serviceAreas: list<string>, interests: list<string>, donationCount: int<0, max>, activityType: 'any'|'donation'|'event'|'volunteer', activityFrequency: int, activityValue: int|null, latestActivityAt: string|null, consentedAt: string}> */
+    /** @return Collection<int, covariant array{uuid: string, displayName: string, role: string, serviceAreas: list<string>, interests: list<string>, donationCount: int, activityType: string, activityFrequency: int, activityValue: int|null, latestActivityAt: string|null, consentedAt: string}> */
     public function handle(AudienceSegment $segment): Collection
     {
         $this->context->ensureOwns($segment->organisation_id);
